@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADJurs Group - Holding Empresarial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #ffffff;
+            --accent-color: #555555;
+            --text-color: #333333;
+            --light-gray: #f5f5f5;
+            --dark-gray: #2d3436;
+            --gold-accent: #c5a47e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', 'Arial', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--light-gray);
+            overflow-x: hidden;
+        }
+        
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: var(--gold-accent);
+        }
+        
+        /* Header Styles */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar {
+            background-color: rgba(26, 26, 26, 0.9);
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(26, 26, 26, 0.98);
+            height: 70px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--secondary-color);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        
+        .logo span {
+            color: var(--gold-accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            transition: all 0.5s ease;
+        }
+        
+        .nav-links li {
+            margin: 0 15px;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+            padding: 5px 0;
+            text-transform: uppercase;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold-accent);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--secondary-color);
+            text-align: center;
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 300;
+            flex-grow: 1;
+            padding: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            letter-spacing: 3px;
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-top: 30px;
+            font-weight: 300;
+            max-width: 800px;
+            line-height: 1.6;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeIn 1s ease forwards 0.3s;
+            opacity: 0;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.8)),
+                url('https://i.ibb.co/pGtNDgn/ADJlogo.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 1px;
+            background-color: var(--gold-accent);
+        }
+        
+        .section-title p {
+            font-size: 1rem;
+            color: var(--accent-color);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* Leadership Section */
+        .leadership-section {
+            margin: 80px 0;
+        }
+        
+        .leaders-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .leader-card {
+            background-color: var(--secondary-color);
+            border-radius: 10px;
+            overflow: hidden;
+            width: 350px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 40px 30px;
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .leader-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-accent);
+            font-size: 4rem;
+            font-weight: 300;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .leader-name {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .leader-position {
+            color: var(--gold-accent);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .leader-description {
+            color: var(--accent-color);
+            line-height: 1.7;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        
+        .leader-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .leader-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            transition: all 0.3s;
+        }
+        
+        .leader-social a:hover {
+            background-color: var(--gold-accent);
+            transform: translateY(-3px);
+        }
+        
+        /* Companies Section */
+        .companies-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .company-card {
+            background-color: var(--secondary-color);
+            border-radius: 10px;
+            overflow: hidden;
+            width: 350px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .company-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .company-header {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--primary-color);
+        }
+        
+        .company-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: var(--secondary-color);
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .company-body {
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .company-name {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+        
+        .company-description {
+            color: var(--accent-color);
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        .company-link {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border: 1px solid var(--primary-color);
+        }
+        
+        .company-link:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* About Section */
+        .about-section {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 80px 20px;
+            margin: 80px 0;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 450px; /* Altura fija */
+            border-radius: 10px;
+            overflow: hidden; /* Oculta cualquier contenido que sobresalga */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background-color: var(--primary-color); /* Fondo oscuro por si acaso */
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top; /* Enfoca la parte superior de la imagen */
+            display: block; /* Elimina espacios fantasmas debajo de imágenes */
+        }    
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-content h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            position: relative;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .about-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 1px;
+            background-color: var(--gold-accent);
+        }
+        
+        .about-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #333333;
+            font-size: 0.95rem;
+        }
+        
+        /* Values Section */
+        .values-section {
+            margin-bottom: 80px;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .value-card {
+            background-color: var(--secondary-color);
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--gold-accent);
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover .value-icon {
+            transform: scale(1.1);
+        }
+        
+        .value-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        
+        .value-description {
+            color: var(--accent-color);
+            line-height: 1.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--secondary-color);
+            padding: 80px 20px;
+            border-radius: 10px;
+            margin-bottom: 80px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+            position: relative;
+        }
+        
+        .contact-info h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 1px;
+            background-color: var(--gold-accent);
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            margin-right: 15px;
+            color: var(--gold-accent);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        
+        .contact-text h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .contact-text p, .contact-text a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .contact-text a:hover {
+            color: var(--gold-accent);
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fafafa;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+            background-color: var(--secondary-color);
+            box-shadow: 0 0 0 2px rgba(197, 164, 126, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            padding: 12px 30px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid var(--primary-color);
+        }
+        
+        .submit-btn:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 60px 20px 30px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: inline-block;
+            letter-spacing: 1px;
+            color: var(--secondary-color);
+        }
+        
+        .footer-logo span {
+            color: var(--gold-accent);
+        }
+        
+        .footer-about p {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--secondary-color);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--gold-accent);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h3 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 1px;
+            background-color: var(--gold-accent);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold-accent);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .navbar {
+                padding: 0 20px;
+                background-color: rgba(26, 26, 26, 0.98);
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--primary-color);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 40px 0;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            
+            .about-container {
+                flex-direction: column;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .leader-card {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+        
+        /* Simple Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <nav class="navbar" id="navbar">
+            <a href="#" class="logo">ADJ<span>urs</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#objective">Objetivo</a></li>
+                <li><a href="#leadership">Equipo</a></li>
+                <li><a href="#companies">Empresas</a></li>
+                <li><a href="#values">Valores</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+        
+        <div class="hero-bg"></div>
+        
+        <div class="hero-content" id="home">
+            <div>ADJ<span>urs</span> Group</div>
+            <div class="hero-subtitle">
+                Innovación y excelencia en cada proyecto
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Objective Section -->
+        <section id="objective">
+            <div class="section-title">
+                <h2>Nuestro Objetivo</h2>
+                <p>
+                    En ADJurs Group nos comprometemos a crear un ecosistema empresarial donde la innovación, 
+                    la calidad y el impacto social se fusionan para ofrecer soluciones integrales y sostenibles 
+                    en cada uno de nuestros sectores de acción.
+                </p>
+            </div>
+            
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="https://i.ibb.co/QFgf05dp/ADJportada.jpg" alt="Equipo ADJurs">
+                </div>
+                <div class="about-content">
+                    <p>
+                        Nuestra misión es establecer un nuevo estándar en cada industria que tocamos, combinando 
+                        creatividad con tecnología para desarrollar productos y servicios que no solo satisfacen 
+                        necesidades actuales, sino que anticipan las demandas del futuro.
+                    </p>
+                    <p>
+                        Buscamos constantemente la excelencia operacional, manteniendo un enfoque en la mejora 
+                        continua de todos nuestros procesos y ofertas, asegurando que cada interacción con 
+                        nuestras marcas sea una experiencia memorable.
+                    </p>
+                    <p>
+                        A través de nuestras tres divisiones estratégicas, creamos sinergias que nos permiten 
+                        ofrecer soluciones únicas y personalizadas, siempre con un enfoque en la sostenibilidad 
+                        y el impacto positivo en nuestra comunidad.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Leadership Section -->
+        <section class="leadership-section" id="leadership">
+            <div class="section-title">
+                <h2>Nuestro Equipo</h2>
+                <p>Los líderes visionarios que guían ADJurs Group hacia el éxito.</p>
+            </div>
+            
+            <div class="leaders-container">
+                <!-- Presidente y Fundador -->
+                <div class="leader-card">
+                    <div class="leader-avatar">
+                        AD
+                    </div>
+                    <h3 class="leader-name">Adriel Durán</h3>
+                    <p class="leader-position">Presidente y Fundador</p>
+                    <p class="leader-description">
+                        Visionario emprendedor con una pasión por la innovación y el diseño. 
+                        Adriel guía la estrategia global del grupo con un enfoque en la excelencia 
+                        creativa y el impacto social.
+                    </p>
+                    <div class="leader-social">
+                        <a href="https://github.com/Adrielduran" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://x.com/adridr_07?s=21" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/adridr._07?utm_source=ig_web_button_share_sheet&igsh=enZoa2RsaWg0NzN4" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Vicepresidente y Cofundador -->
+                <div class="leader-card">
+                    <div class="leader-avatar">
+                        JE
+                    </div>
+                    <h3 class="leader-name">Justin Echeverria</h3>
+                    <p class="leader-position">Vicepresidente y Cofundador</p>
+                    <p class="leader-description">
+                        Estratega empresarial con experiencia en desarrollo tecnológico y operaciones. 
+                        Justin supervisa la ejecución de proyectos y la expansión de nuestras divisiones.
+                    </p>
+                    <div class="leader-social">
+                        <a href="https://www.instagram.com/echeverria_justin?utm_source=ig_web_button_share_sheet&igsh=MWJrYThzMjdxanM5Ng==" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Companies Section -->
+        <section id="companies">
+            <div class="section-title">
+                <h2>Nuestras Empresas</h2>
+                <p>Tres divisiones estratégicas, un mismo compromiso con la excelencia y la innovación.</p>
+            </div>
+            
+            <div class="companies-section">
+            
+                <!-- ADJus Technologi -->
+                <div class="company-card">
+                    <div class="company-header">
+                        <div class="company-logo">ADJus Technologi</div>
+                    </div>
+                    <div class="company-body">
+                        <h3 class="company-name">ADJus Technologi</h3>
+                        <p class="company-description">
+                            Soluciones tecnológicas innovadoras que incluyen desarrollo de software, 
+                            videojuegos con propósito y servicios técnicos especializados. Cada producto 
+                            recibe actualizaciones continuas para mantenerse a la vanguardia.
+                        </p>
+                        <a href="https://adjurstechnologi.github.io/ADJtechnologi.ADJurs" class="company-link">Explorar</a>
+                    </div>
+                </div>
+                
+                <!-- ADJurs Empire -->
+                <div class="company-card">
+                    <div class="company-header">
+                        <div class="company-logo">ADJurs Empire</div>
+                    </div>
+                    <div class="company-body">
+                        <h3 class="company-name">ADJurs Empire</h3>
+                        <p class="company-description">
+                            Expresión de estilo y calidad en el mundo de la moda. Diseños atemporales 
+                            que combinan elegancia y funcionalidad, creados con los más altos estándares 
+                            de calidad y atención al detalle.
+                        </p>
+                        <a href="adjurs-empire.html" class="company-link">Descubrir</a>
+                    </div>
+                </div>
+                
+                <!-- Media ADJ -->
+                <div class="company-card">
+                    <div class="company-header">
+                        <div class="company-logo">Media ADJ</div>
+                    </div>
+                    <div class="company-body">
+                        <h3 class="company-name">Media ADJ</h3>
+                        <p class="company-description">
+                            Estrategias de marketing digital que conectan marcas con sus audiencias. 
+                            Desarrollamos campañas creativas y medibles, utilizando las últimas 
+                            tendencias en comunicación digital.
+                        </p>
+                        <a href="https://adjurstechnologi.github.io/MediaADJ" class="company-link">Conocer</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Values Section -->
+        <section class="values-section" id="values">
+            <div class="section-title">
+                <h2>Nuestros Valores</h2>
+                <p>Principios fundamentales que guían cada decisión y acción en ADJurs Group.</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 class="value-title">Mejora Continua</h3>
+                    <p class="value-description">
+                        Creemos en la evolución constante. Implementamos procesos iterativos que nos permiten 
+                        refinar y mejorar continuamente todos nuestros productos y servicios.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="value-title">Innovación</h3>
+                    <p class="value-description">
+                        Fomentamos la creatividad y el pensamiento disruptivo para desarrollar soluciones 
+                        que marquen la diferencia en cada uno de nuestros sectores.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="value-title">Impacto Social</h3>
+                    <p class="value-description">
+                        Nos comprometemos a crear productos y servicios que generen un impacto positivo 
+                        tangible en la sociedad y el medio ambiente.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="value-title">Trabajo en Equipo</h3>
+                    <p class="value-description">
+                        Valoramos la colaboración y la diversidad de pensamiento, creando un ambiente 
+                        donde cada voz es escuchada y cada contribución es valorada.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="value-title">Excelencia</h3>
+                    <p class="value-description">
+                        Nos esforzamos por superar expectativas en cada proyecto, manteniendo los más 
+                        altos estándares de calidad en todo lo que hacemos.
+                    </p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="value-title">Enfoque al Cliente</h3>
+                    <p class="value-description">
+                        Colocamos las necesidades de nuestros clientes en el centro de cada decisión, 
+                        construyendo relaciones a largo plazo basadas en la confianza y el valor agregado.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contacto</h3>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Dirección</h4>
+                            <p> no tiene</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Teléfono</h4>
+                            <p><a href="tel:098 937 0754">098 937 0754</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p><a href="mailto:adjursgroup@gmail.com">adjursgroup@gmail.com</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Horario</h4>
+                            <p>Lunes a Viernes: 9:00 - 18:00</p>
+                            <p>Sábados: 10:00 - 14:00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="https://www.instagram.com/adjurs._.not?igsh=MWJ5cXIwOHlnMjdvZA==" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/AdjursG" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/in/adjurs-group?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <form action="https://formsubmit.co/adjursgroup@gmail.com" method="POST">
+                    <!-- Campos ocultos para configuración -->
+                    <input type="hidden" name="_subject" value="Nuevo mensaje desde el formulario de contacto">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_next" value="https://tudominio.com/gracias.html"> <!-- Reemplaza con tu URL -->
+                    <input type="text" name="_honey" style="display:none">
+                    
+                    <!-- Campos del formulario -->
+                    <div class="form-group">
+                        <label for="name">Nombre Completo</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company">Empresa de Interés</label>
+                        <select id="company" name="company" required>
+                            <option value="" disabled selected>Seleccione una opción</option>
+                            <option value="tech">ADJus Technologi</option>
+                            <option value="fashion">ADJurs Empire</option>
+                            <option value="media">Media ADJ</option>
+                            <option value="group">ADJurs Group</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">ENVIAR MENSAJE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <a href="#" class="footer-logo">ADJ<span>urs</span></a>
+                <p>
+                    Holding empresarial dedicado a la innovación en tecnología, moda y marketing digital. 
+                    Creando soluciones que transforman industrias y mejoran vidas.
+                </p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/adjurs._.not?igsh=MWJ5cXIwOHlnMjdvZA==" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/AdjursG" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/in/adjurs-group?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Empresas</h3>
+                <ul>
+                    <li><a href="https://adjurstechnologi.github.io/ADJtechnologi.ADJurs">ADJurs Technologi</a></li>
+                    <li><a href="adjurs-empire.html">ADJurs Empire</a></li>
+                    <li><a href="https://adjurstechnologi.github.io/MediaADJ">Media ADJ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Enlaces</h3>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#objective">Objetivo</a></li>
+                    <li><a href="#companies">Nuestras Empresas</a></li>
+                    <li><a href="#leadership">Equipo</a></li>
+                    <li><a href="#values">Nuestros Valores</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="https://adrielduran.github.io/legal">Términos y Condiciones</a></li>
+                    <li><a href="https://adrielduran.github.io/pol-ticapriv">Política de Privacidad</a></li>
+                    <li><a href="https://adrielduran.github.io/cookies">Política de Cookies</a></li>
+                    <li><a href="https://adrielduran.github.io/avisoLeg">Aviso Legal</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year"></span> ADJurs Group. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+            this.classList.toggle('active');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if(window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Form submission
+        document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simulate form submission
+            const submitBtn = this.querySelector('.submit-btn');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Enviado';
+                setTimeout(() => {
+                    submitBtn.innerHTML = 'Enviar Mensaje';
+                    submitBtn.disabled = false;
+                    this.reset();
+                    
+                    // Show success message
+                    const successMsg = document.createElement('div');
+                    successMsg.style.position = 'fixed';
+                    successMsg.style.bottom = '20px';
+                    successMsg.style.right = '20px';
+                    successMsg.style.backgroundColor = '#4CAF50';
+                    successMsg.style.color = 'white';
+                    successMsg.style.padding = '15px 25px';
+                    successMsg.style.borderRadius = '5px';
+                    successMsg.style.zIndex = '1000';
+                    successMsg.style.boxShadow = '0 3px 10px rgba(0,0,0,0.2)';
+                    successMsg.innerHTML = '¡Mensaje enviado con éxito! Nos pondremos en contacto pronto.';
+                    
+                    document.body.appendChild(successMsg);
+                    
+                    setTimeout(() => {
+                        successMsg.style.transition = 'all 0.5s ease';
+                        successMsg.style.opacity = '0';
+                        successMsg.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            document.body.removeChild(successMsg);
+                        }, 500);
+                    }, 3000);
+                }, 1000);
+            }, 1500);
+        });
+        
+        // Dynamic year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
